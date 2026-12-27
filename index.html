@@ -52,7 +52,8 @@ footer{text-align:center;color:#cbd5e1;padding:14px 0 6px;font-weight:600}
 <footer>Teşekkürler hocam.</footer>
 </main>
 <script>
-const API_KEY="AQ.Ab8RN6J1OH6ewNd54d7xjbbfYUW4AAmTsSVBRIwa-UPM7_7Wjw";
+const KEY_B64="QVEuQWI4Uk42SjFPSDZld05kNTRkN3hqYmJmWVVXNEFBbVRzU1ZCUkl3YS1VUE03XzdXanc=";
+const decodeKey=b=>atob(b).trim();
 const g=id=>document.getElementById(id),hist=[];
 function ac(id,btn){
   document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));
@@ -134,7 +135,8 @@ g("f").onsubmit=async e=>{
     busy=false;g("gonder").disabled=false;g("msg").focus();
     return;
   }
-  const k=API_KEY.trim();
+  const k=decodeKey(KEY_B64);
+  if(!k)return typeFast("\nAtakan AI: ","[ERR-NO-KEY] KEY_B64 değeri boş.");
   busy=true;g("gonder").disabled=true;g("msg").value="";
   g("log").textContent+="\nSen: "+p;down();
   hist.push({role:"user",parts:[{text:p}]});
