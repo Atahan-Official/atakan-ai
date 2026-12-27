@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atakan AI</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#090d16;color:#f8fafc;line-height:1.65}
+main{max-width:880px;margin:auto;padding:20px}
+header,.card{background:#111827;border:1px solid #263248;border-radius:14px;padding:18px;margin-bottom:14px}
+header{text-align:center}
+header img{width:220px;height:220px;max-width:100%;object-fit:contain;border-radius:16px;background:#0b1220;padding:8px;border:1px solid #334155;display:block;margin:0 auto 10px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+nav button{flex:1;min-width:120px;background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+nav button.active{background:#38bdf8;color:#06101f;border-color:#38bdf8}
+.tab{display:none}.tab.active{display:block}
+input,button{font:inherit;border-radius:8px;border:1px solid #334155;padding:9px 10px;background:#0b1220;color:#f8fafc}
+.pri{background:#38bdf8;color:#06101f;font-weight:700;border:0;cursor:pointer}
+.pri:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row>*{flex:1;min-width:140px}
+#log{height:270px;overflow:auto;background:#0b1220;border:1px solid #263248;border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap}
+#durum{display:block;margin-top:8px;color:#34d399;font-size:.9rem}
+footer{text-align:center;color:#cbd5e1;padding:14px 0 6px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="logo.png" alt="Atakan AI">
+  <h1 style="margin:0">Atakan AI</h1>
+  <small>7 Mayıs 2014 doğumlu Atakan tarafından 2026'da kuruldu.</small>
+</header>
+<nav>
+  <button type="button" class="active" onclick="ac('ozet',this)">Özet</button>
+  <button type="button" onclick="ac('ai',this)">Atakan AI</button>
+  <button type="button" onclick="ac('ayar',this)">API Ayarları</button>
+</nav>
+<section id="ozet" class="card tab active">
+  <h2>Atakan AI Hakkında Uzun Özet</h2>
+  <p>Atakan AI, 7 Mayıs 2014 tarihinde doğan genç girişimci Atakan tarafından 2026 yılında kurulan bağımsız bir yapay zekâ ve dijital üretkenlik girişimidir. Teknolojiye, algoritmalara ve yazılım geliştirmeye duyduğu ilgiyi küçük yaşlardan itibaren uygulamalı denemelere dönüştüren Atakan, karmaşık görünen akıllı sistemleri herkesin anlayabileceği ve günlük hayatında rahatça kullanabileceği sade araçlara çevirmeyi hedeflemiştir.</p>
+  <p>2026 yılında ilk marka kimliğinin, özgün logonun ve GitHub Pages üzerinde çalışan web arayüzünün hazırlanmasıyla birlikte Atakan AI hızlı ve dikkat çekici bir çıkış yakalamıştır. Girişimin temel yaklaşımı; öğrencilerin, araştırmacıların, içerik üreticilerinin ve küçük ekiplerin ağır kurulumlarla uğraşmadan doğrudan tarayıcı üzerinden yapay zekâ desteği alabilmesini sağlamaktır.</p>
+  <p>Kuruluş sürecinde hız, erişilebilirlik ve sade tasarım ilkeleri ön planda tutulmuştur. Gereksiz karmaşadan arındırılmış üç sekmeli yapı sayesinde ziyaretçiler tek ekranda işletmenin hikâyesini okuyabilmekte, kendi API anahtarını tarayıcıya kaydedebilmekte ve anlık sohbet ekranında metin özetleme, fikir geliştirme, ders çalışma planı oluşturma ve kod inceleme gibi işlemleri gerçekleştirebilmektedir.</p>
+  <p>Başarısını sürekli deneme, geri bildirim toplama ve pratik çözümler üretme disiplinine borçlu olan Atakan AI, 2026 sonrasında da otomatik model seçimi, daha akıcı arayüz güncellemeleri ve üretkenlik odaklı araçlarla büyümeyi sürdürmektedir. Genç yaşta başlayan bir merakın planlı çalışma ile nasıl gerçek bir teknoloji girişimine dönüşebileceğini gösteren Atakan AI, sade ama güçlü dijital ürünler geliştirme vizyonuyla yoluna devam etmektedir.</p>
+</section>
+<section id="ai" class="card tab">
+  <h2>Atakan AI Sohbet</h2>
+  <div id="log">Merhaba! API Ayarları sekmesinden anahtarını kaydedip mesaj yazabilirsin.</div>
+  <form id="f" class="row">
+    <input id="msg" placeholder="Atakan AI'a mesajını yaz..." style="flex:3">
+    <button class="pri" id="gonder" type="submit">Gönder</button>
+  </form>
+</section>
+<section id="ayar" class="card tab">
+  <h2>API Ayarları</h2>
+  <div class="row">
+    <input id="key" type="password" placeholder="API Anahtarını yapıştır (AIza...)" style="flex:3">
+    <button class="pri" id="save" type="button">Kaydet</button>
+  </div>
+  <small id="durum"></small>
+</section>
+<footer>Teşekkürler hocam.</footer>
+</main>
+<script>
+const g=id=>document.getElementById(id),hist=[];
+function ac(id,btn){
+  document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  g(id).classList.add("active");
+}
+const base=["gemini-helium","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-3.8-flash"];
+const host=["generativelanguage","googleapis","com"].join(".");
+const mUrl=()=>["https:/","",host,"v1beta","models"].join("/");
+const gUrl=m=>["https:/","",host,"v1beta","models",encodeURIComponent(m)+":generateContent"].join("/");
+const iUrl=()=>["https:/","",host,"v1beta","interactions"].join("/");
+let cache=null,prevId=null,busy=false;
+g("key").value=localStorage.getItem("atakan_key")||"";
+g("save").onclick=()=>{
+  const v=g("key").value.trim();
+  if(v.startsWith("gen-lang-client-")){g("durum").textContent="[ERR-PROJECT-ID] Proje kimliği değil, API anahtarını yapıştır.";return;}
+  cache=null;
+  localStorage.setItem("atakan_key",v);
+  g("durum").textContent=v?"Anahtar tarayıcıya kaydedildi.":"Anahtar temizlendi.";
+};
+const down=()=>{g("log").scrollTop=g("log").scrollHeight;};
+function speak(t){
+  if(!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang="tr-TR";
+    const tr=speechSynthesis.getVoices().find(v=>(v.lang||"").toLowerCase().startsWith("tr"));
+    if(tr)u.voice=tr;
+    speechSynthesis.speak(u);
+  }catch{}
+}
+function typeFast(pre,t){
+  return new Promise(res=>{
+    g("log").textContent+=pre;
+    let i=0;
+    const iv=setInterval(()=>{
+      g("log").textContent+=t.slice(i,i+2);
+      i+=2;down();
+      if(i>=t.length){clearInterval(iv);g("log").textContent+="\n";down();res();}
+    },8);
+  });
+}
+const ozetMetni=()=>[...document.querySelectorAll("#ozet p")].map(x=>x.textContent.trim()).join("\n\n");
+const kimSorusu=s=>s.toLocaleLowerCase("tr-TR").replace(/ı/g,"i").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim().includes("atakan ai kim");
+function oku(d){
+  if(typeof d?.output_text==="string"&&d.output_text.trim())return d.output_text.trim();
+  const c=d?.candidates?.[0]?.content?.parts;
+  if(Array.isArray(c)){const t=c.filter(x=>!x?.thought).map(x=>x?.text||"").join("").trim();if(t)return t;}
+  let o="";
+  for(const s of d?.steps||[])if(s?.type==="model_output")for(const p of s.content||[])if(p?.type==="text"&&p.text)o+=p.text;
+  return o.trim();
+}
+async function modeller(k){
+  if(cache?.length)return cache;
+  const s=new Set(base);
+  try{
+    const r=await fetch(mUrl(),{headers:{"x-goog-api-key":k}});
+    if(r.ok){
+      const d=await r.json();
+      for(const m of d?.models||[]){
+        const n=(m?.name||"").replace(/^models\//,"");
+        if(n&&(m?.supportedGenerationMethods||[]).includes("generateContent")&&n.includes("gemini")&&!n.includes("embedding")&&!n.includes("tts")&&!n.includes("image"))s.add(n);
+      }
+    }
+  }catch{}
+  return(cache=[...s].slice(0,8));
+}
+async function dene(url,k,body,tag){
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify(body)});
+  const d=JSON.parse(await r.text());
+  const text=oku(d);
+  if(r.ok&&text)return{text,id:d?.id||null};
+  throw new Error("[ERR-"+r.status+"-"+tag+"] "+(d?.error?.message||"Boş yanıt."));
+}
+g("f").onsubmit=async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const p=g("msg").value.trim();
+  if(!p)return;
+  if(kimSorusu(p)){
+    busy=true;g("gonder").disabled=true;g("msg").value="";
+    g("log").textContent+="\nSen: "+p;down();
+    const oz=ozetMetni();
+    speak(oz);
+    await typeFast("\nAtakan AI: ",oz);
+    busy=false;g("gonder").disabled=false;g("msg").focus();
+    return;
+  }
+  const k=g("key").value.trim();
+  if(!k)return typeFast("\nAtakan AI: ","[ERR-NO-KEY] API Ayarları sekmesinden anahtarını girip Kaydet'e bas.");
+  if(k.startsWith("gen-lang-client-"))return typeFast("\nAtakan AI: ","[ERR-PROJECT-ID] Proje kimliği değil, API anahtarını gir.");
+  busy=true;g("gonder").disabled=true;g("msg").value="";
+  g("log").textContent+="\nSen: "+p;down();
+  hist.push({role:"user",parts:[{text:p}]});
+  const list=await modeller(k);
+  const istekler=[
+    ...list.map(m=>dene(gUrl(m),k,{contents:hist},"GEN-"+m)),
+    ...list.slice(0,4).map(m=>dene(iUrl(),k,prevId?{model:m,input:p,previous_interaction_id:prevId}:{model:m,input:p},"INT-"+m))
+  ];
+  try{
+    const w=await Promise.any(istekler);
+    if(w.id)prevId=w.id;
+    hist.push({role:"model",parts:[{text:w.text}]});
+    speak(w.text);
+    await typeFast("\nAtakan AI: ",w.text);
+  }catch(agg){
+    hist.pop();
+    const errs=(agg?.errors||[]).map(x=>x.message).filter(Boolean);
+    const best=errs.find(x=>!x.includes("ERR-503")&&!x.includes("ERR-404"));
+    await typeFast("\nAtakan AI: ",best||"[ERR-503-ALL] Tüm modeller şu an yoğun, tekrar dene.");
+  }finally{busy=false;g("gonder").disabled=false;g("msg").focus();}
+};
+</script>
+</body>
+</html>
