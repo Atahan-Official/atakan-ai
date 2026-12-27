@@ -39,13 +39,13 @@ footer{text-align:center;color:#cbd5e1;padding:14px 0 6px;font-weight:600}
 <section id="ozet" class="card tab active">
   <h2>Atakan AI Hakkında Uzun Özet</h2>
   <p>Atakan AI, 7 Mayıs 2014 tarihinde doğan genç girişimci Atakan tarafından 2026 yılında kurulan bağımsız bir yapay zekâ ve dijital üretkenlik girişimidir. Teknolojiye, algoritmalara ve yazılım geliştirmeye duyduğu ilgiyi küçük yaşlardan itibaren uygulamalı denemelere dönüştüren Atakan, karmaşık görünen akıllı sistemleri herkesin anlayabileceği ve günlük hayatında rahatça kullanabileceği sade araçlara çevirmeyi hedeflemiştir.</p>
-  <p>2026 yılında ilk marka kimliğinin, özgün logonun ve web arayüzünün hazırlanmasıyla birlikte Atakan AI hızlı ve dikkat çekici bir çıkış yakalamıştır. Girişimin temel yaklaşımı; öğrencilerin, araştırmacıların, içerik üreticilerinin ve küçük ekiplerin ağır kurulumlarla uğraşmadan doğrudan tarayıcı üzerinden yapay zekâ desteği alabilmesini sağlamaktır.</p>
+  <p>2026 yılında ilk marka kimliğinin, özgün logonun ve GitHub Pages üzerinde çalışan web arayüzünün hazırlanmasıyla birlikte Atakan AI hızlı ve dikkat çekici bir çıkış yakalamıştır. Girişimin temel yaklaşımı; öğrencilerin, araştırmacıların, içerik üreticilerinin ve küçük ekiplerin ağır kurulumlarla uğraşmadan doğrudan tarayıcı üzerinden yapay zekâ desteği alabilmesini sağlamaktır.</p>
   <p>Kuruluş sürecinde hız, erişilebilirlik ve sade tasarım ilkeleri ön planda tutulmuştur. Gereksiz karmaşadan arındırılmış üç sekmeli yapı sayesinde ziyaretçiler tek ekranda işletmenin hikâyesini okuyabilmekte, kendi API anahtarını tarayıcıya kaydedebilmekte ve anlık sohbet ekranında metin özetleme, fikir geliştirme, ders çalışma planı oluşturma ve kod inceleme gibi işlemleri gerçekleştirebilmektedir.</p>
   <p>Başarısını sürekli deneme, geri bildirim toplama ve pratik çözümler üretme disiplinine borçlu olan Atakan AI, 2026 sonrasında da otomatik model seçimi, daha akıcı arayüz güncellemeleri ve üretkenlik odaklı araçlarla büyümeyi sürdürmektedir. Genç yaşta başlayan bir merakın planlı çalışma ile nasıl gerçek bir teknoloji girişimine dönüşebileceğini gösteren Atakan AI, sade ama güçlü dijital ürünler geliştirme vizyonuyla yoluna devam etmektedir.</p>
 </section>
 <section id="ai" class="card tab">
   <h2>Atakan AI Sohbet</h2>
-  <div id="log">Merhaba! API Ayarları sekmesinden anahtarını kaydedip Atakan AI'a mesajını yazabilirsin.</div>
+  <div id="log">Merhaba! API Ayarları sekmesinden anahtarını kaydedip mesaj yazabilirsin.</div>
   <form id="f" class="row">
     <input id="msg" placeholder="Atakan AI'a mesajını yaz..." style="flex:3">
     <button class="pri" id="gonder" type="submit">Gönder</button>
@@ -54,7 +54,7 @@ footer{text-align:center;color:#cbd5e1;padding:14px 0 6px;font-weight:600}
 <section id="ayar" class="card tab">
   <h2>API Ayarları</h2>
   <div class="row">
-    <input id="key" type="password" placeholder="Google AI Studio API Anahtarı (AIza...)" style="flex:3">
+    <input id="key" type="password" placeholder="API Anahtarını yapıştır (AIza...)" style="flex:3">
     <button class="pri" id="save" type="button">Kaydet</button>
   </div>
   <small id="durum"></small>
@@ -77,10 +77,7 @@ let cache=null,prevId=null,busy=false;
 g("key").value=localStorage.getItem("atakan_key")||"";
 g("save").onclick=()=>{
   const v=g("key").value.trim();
-  if(v.startsWith("gen-lang-client-")){
-    g("durum").textContent="[ERR-PROJECT-ID] Proje kimliği değil, AI Studio API anahtarını yapıştır.";
-    return;
-  }
+  if(v.startsWith("gen-lang-client-")){g("durum").textContent="[ERR-PROJECT-ID] Proje kimliği değil, API anahtarını yapıştır.";return;}
   cache=null;
   localStorage.setItem("atakan_key",v);
   g("durum").textContent=v?"Anahtar tarayıcıya kaydedildi.":"Anahtar temizlendi.";
@@ -155,8 +152,8 @@ g("f").onsubmit=async e=>{
     return;
   }
   const k=g("key").value.trim();
-  if(!k)return typeFast("\nAtakan AI: ","[ERR-NO-KEY] API Ayarları sekmesinden anahtarını girip Kaydet düğmesine bas.");
-  if(k.startsWith("gen-lang-client-"))return typeFast("\nAtakan AI: ","[ERR-PROJECT-ID] Proje kimliği değil, AI Studio API anahtarını gir.");
+  if(!k)return typeFast("\nAtakan AI: ","[ERR-NO-KEY] API Ayarları sekmesinden anahtarını girip Kaydet'e bas.");
+  if(k.startsWith("gen-lang-client-"))return typeFast("\nAtakan AI: ","[ERR-PROJECT-ID] Proje kimliği değil, API anahtarını gir.");
   busy=true;g("gonder").disabled=true;g("msg").value="";
   g("log").textContent+="\nSen: "+p;down();
   hist.push({role:"user",parts:[{text:p}]});
